@@ -1,41 +1,75 @@
-# Project Full Party RPG
+# Full Party RPG
 
-A text based RPG that allows you to make choices as you explore a dungeon full of traps, treasure, and skeletons.
+A small, mouse-driven dungeon crawler built as a Windows desktop game in C++.
+Create a three-character party, explore a procedurally arranged dungeon, and
+fight your way through skeletons, traps, and treasure rooms to find the exit.
 
-## Instructions for Build and Use
+## The project
 
-Steps to build and/or run the software:
+Full Party RPG started with a simple idea: bring the decisions of a tabletop
+party adventure into a compact game that could be played with a mouse. The
+project was vibe coded through an iterative loop of describing a feature,
+generating and adapting code, running the game, and refining the result. That
+made it practical to move from a basic RPG concept to a working desktop game
+with several connected systems.
 
-1. Navagate to "FullPartyRPG\x64\Release\FullPartyRPG.exe" and open that .exe
-2.
-3.
+The result combines a native Win32 interface with C++ game logic. Players name
+their party, choose character classes, travel room by room through a generated
+dungeon, and manage turns in combat. Character abilities and resources give
+each class a different role; treasure can improve a party member, traps create
+unexpected encounters, and save slots let a run be continued later.
 
-Instructions for using the software:
+### What I explored
 
-1. Use the mouse to select where to move in the dungeon and what choices you make.
-2. Use File on the top right to save and load
-3.
+- Building a playable game loop around party creation, exploration, encounters,
+  and combat.
+- Modeling characters and enemies with separate C++ classes and tuning combat
+  values in one configuration header.
+- Connecting game state to a mouse-driven Win32 interface, including menus,
+  buttons, status displays, and a room map.
+- Adding randomized dungeon layouts and encounters, plus file-based save slots.
+- Iterating on a multi-file C++ project while using AI-assisted, prompt-driven
+  development to move quickly from feature idea to playable implementation.
 
-## Development Environment
+## Download and play
 
-To recreate the development environment, you need the following software and/or libraries with the specified versions:
+This is a Windows desktop application; it does not run in a browser.
 
-* Visual Studio
-* 
-*
+1. Download the project as a ZIP from the repository’s **Code → Download ZIP**
+   menu, or clone the repository.
+2. Extract the ZIP if you downloaded it.
+3. Run `FullPartyRPG.exe` from the project folder. A prebuilt copy is included
+   at the repository root and in `FullPartyRPG/x64/Release/`.
+4. If Windows blocks the app because it came from the internet, use the file’s
+   **Properties** dialog to review the Windows security prompt before opening.
 
-## Useful Websites to Learn More
+To build from source, open `FullPartyRPG/FullPartyRPG.slnx` in Visual Studio
+with the **Desktop development with C++** workload installed. Select **Release**
+and **x64**, then choose **Build → Build Solution**. Launch the resulting
+`FullPartyRPG/x64/Release/FullPartyRPG.exe`.
 
-I found these websites useful in developing this software:
+## How to play
 
-* [W3Schools C++](https://www.w3schools.com/cpp/default.asp)
-*
-*
+- Create a party of three by choosing a class and entering a name for each
+  character, then start the game.
+- Click an adjacent room on the dungeon map to explore. Rooms can contain
+  treasure, traps, enemies, or the dungeon exit.
+- In combat, choose an action and follow the prompts to select a target or
+  ability. Watch the party status display for health and class resources.
+- Use the **File** menu to save, load, or erase one of the available save slots.
 
-## Future Work
+## Code map
 
-The following items I plan to fix, improve, and/or add to this project in the future:
+- `FullPartyRPG/FullPartyRPG/FullPartyRPG.cpp` — Win32 window, interface, and
+  main game flow.
+- `FullPartyRPG/FullPartyRPG/character.*` and the class-specific source files —
+  shared character behavior and Knight, Ranger, Wizard, Bard, and Skeleton
+  implementations.
+- `FullPartyRPG/FullPartyRPG/game_config.h` — combat and character balance
+  constants.
+- `FullPartyRPG/FullPartyRPG/FullPartyRPG.slnx` — Visual Studio solution.
 
-* [ ] Make the game continue to another floor after the first allowing the player to play for new high scores.
-* [ ] Make a level up system and match it to a difficulty level to keep the game interesting.
-* [ ]
+## Next ideas
+
+Possible next steps include adding more dungeon floors, a high-score system,
+level progression, and difficulty scaling.
